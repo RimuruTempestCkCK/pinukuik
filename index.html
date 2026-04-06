@@ -618,11 +618,42 @@
       margin: 0 auto;
     }
 
+    /* ── Tab Filter ── */
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .menu-tab {
+      background: white;
+      color: var(--brown);
+      border: 2px solid var(--yellow-light);
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .menu-tab:hover,
+    .menu-tab.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(255, 200, 0, 0.35);
+    }
+
+    /* ── Products Grid ── */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 2rem;
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
@@ -641,11 +672,11 @@
     }
 
     .product-card-img {
-      height: 200px;
+      height: 180px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 5rem;
+      font-size: 4.5rem;
       position: relative;
       overflow: hidden;
     }
@@ -657,16 +688,42 @@
       background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.08));
     }
 
+    /* Varian backgrounds */
     .pc-orig {
       background: linear-gradient(135deg, #FFF3B0, #FFD740);
+    }
+
+    .pc-pandan {
+      background: linear-gradient(135deg, #D4EDDA, #56ab2f);
+    }
+
+    .pc-pisang {
+      background: linear-gradient(135deg, #FFF3B0, #f7b733);
+    }
+
+    .pc-jagung {
+      background: linear-gradient(135deg, #FFF3B0, #f9a825);
     }
 
     .pc-choc {
       background: linear-gradient(135deg, #F5E0C8, #C9935A);
     }
 
-    .pc-cheese {
+    /* Topping backgrounds */
+    .pc-top-choc {
+      background: linear-gradient(135deg, #F5E0C8, #7B3F00);
+    }
+
+    .pc-top-keju {
       background: linear-gradient(135deg, #FFFDE0, #FFE066);
+    }
+
+    .pc-top-tiramisu {
+      background: linear-gradient(135deg, #EDE0D4, #9C6B3C);
+    }
+
+    .pc-top-durian {
+      background: linear-gradient(135deg, #F5F0C8, #D4B44A);
     }
 
     .product-badge {
@@ -682,19 +739,23 @@
       z-index: 2;
     }
 
+    .product-badge.topping-badge {
+      background: var(--orange);
+    }
+
     .product-body {
-      padding: 24px;
+      padding: 22px;
     }
 
     .product-name {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: var(--brown);
       margin-bottom: 6px;
     }
 
     .product-desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--brown-light);
       line-height: 1.6;
       margin-bottom: 16px;
@@ -741,6 +802,32 @@
       background: var(--orange);
       color: white;
       transform: scale(1.05);
+    }
+
+    /* ── Section Divider ── */
+    .menu-section-label {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .menu-section-label span {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--brown);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .menu-section-label::before,
+    .menu-section-label::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: var(--yellow-light);
+      border-radius: 2px;
     }
 
     /* ─── KEUNGGULAN ─── */
@@ -989,11 +1076,6 @@
       box-shadow: 0 12px 36px rgba(37, 211, 102, 0.5);
     }
 
-    .wa-icon {
-      font-size: 1.4rem;
-    }
-
-    /* ─── MAP ─── */
     .map-wrapper {
       max-width: 700px;
       margin: 2.5rem auto 0;
@@ -1001,31 +1083,6 @@
       overflow: hidden;
       box-shadow: var(--shadow-lg);
       border: 4px solid white;
-    }
-
-    .map-placeholder {
-      background: var(--cream);
-      height: 220px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .map-placeholder .map-icon {
-      font-size: 2.8rem;
-    }
-
-    .map-placeholder p {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--brown);
-      font-size: 1.1rem;
-    }
-
-    .map-placeholder small {
-      color: var(--brown-light);
-      font-size: 0.85rem;
     }
 
     /* ─── FOOTER ─── */
@@ -1042,8 +1099,6 @@
       max-width: 1000px;
       margin: 0 auto 3rem;
     }
-
-    .footer-brand {}
 
     .footer-logo {
       font-family: 'Fredoka', sans-serif;
@@ -1158,16 +1213,6 @@
       50% {
         box-shadow: 0 6px 40px rgba(37, 211, 102, 0.8);
       }
-    }
-
-    /* ─── DIVIDER ─── */
-    .wave-divider {
-      line-height: 0;
-    }
-
-    .wave-divider svg {
-      display: block;
-      width: 100%;
     }
 
     /* ─── MOBILE ─── */
@@ -1304,7 +1349,7 @@
             <div class="stat-label">Pelanggan</div>
           </div>
           <div class="stat">
-            <div class="stat-num">3</div>
+            <div class="stat-num">5</div>
             <div class="stat-label">Varian Rasa</div>
           </div>
           <div class="stat">
@@ -1371,13 +1416,28 @@
   <section id="produk">
     <div class="produk-header" data-aos="fade-up">
       <span class="section-tag">🍽️ Menu Kami</span>
-      <h2 class="section-title">Pilihan Varian Pinukuik</h2>
-      <p class="section-sub">Tiga varian yang masing-masing punya karakternya sendiri — pilih yang sesuai selera kamu!
-      </p>
+      <h2 class="section-title">Menu Pinukuik Abi</h2>
+      <p class="section-sub">5 varian pinukuik + 4 pilihan topping — semuanya fresh, lembut, dan bikin nagih!</p>
     </div>
-    <div class="products-grid">
-      <div class="product-card" data-aos="fade-up" data-aos-delay="0">
-        <div class="product-card-img pc-orig">🍮
+
+    <!-- Tab Filter -->
+    <div class="menu-tabs" data-aos="fade-up">
+      <button class="menu-tab active" onclick="filterMenu('all', this)">🍽️ Semua</button>
+      <button class="menu-tab" onclick="filterMenu('pinukuik', this)">🍮 Pinukuik</button>
+      <button class="menu-tab" onclick="filterMenu('topping', this)">✨ Topping</button>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+
+      <!-- LABEL: Pinukuik -->
+      <div class="menu-section-label pinukuik-label">
+        <span>🍮 Pinukuik</span>
+      </div>
+
+      <!-- 1. Pinukuik Original -->
+      <div class="product-card" data-category="pinukuik" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-card-img pc-orig">
+          🍮
           <div class="product-badge">Terlaris</div>
         </div>
         <div class="product-body">
@@ -1385,39 +1445,150 @@
           <p class="product-desc">Cita rasa klasik autentik Minangkabau. Tekstur lembut dengan manisnya yang pas —
             sempurna untuk semua kalangan.</p>
           <div class="product-footer">
-            <div class="product-price">Rp 2.000 <span>/ pcs</span></div>
+            <div class="product-price">Rp 3.000 <span>/ pcs</span></div>
             <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Pinukuik%20Original!"
               target="_blank" class="btn-order">🛒 Order</a>
           </div>
         </div>
       </div>
-      <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+
+      <!-- 2. Pinukuik Pandan -->
+      <div class="product-card" data-category="pinukuik" data-aos="fade-up" data-aos-delay="80">
+        <div class="product-card-img pc-pandan">🌿</div>
+        <div class="product-body">
+          <div class="product-name">Pinukuik Pandan</div>
+          <p class="product-desc">Harum pandan yang menggugah selera dengan warna hijau alami yang cantik. Segar dan
+            lembut di setiap gigitan.</p>
+          <div class="product-footer">
+            <div class="product-price">Rp 3.000 <span>/ pcs</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Pinukuik%20Pandan!" target="_blank"
+              class="btn-order">🛒 Order</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Pinukuik Pisang -->
+      <div class="product-card" data-category="pinukuik" data-aos="fade-up" data-aos-delay="160">
+        <div class="product-card-img pc-pisang">🍌</div>
+        <div class="product-body">
+          <div class="product-name">Pinukuik Pisang</div>
+          <p class="product-desc">Perpaduan pinukuik lembut dengan kelezatan pisang pilihan. Manis alami yang beda dari
+            yang lain.</p>
+          <div class="product-footer">
+            <div class="product-price">Rp 4.500 <span>/ pcs</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Pinukuik%20Pisang!" target="_blank"
+              class="btn-order">🛒 Order</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Pinukuik Jagung -->
+      <div class="product-card" data-category="pinukuik" data-aos="fade-up" data-aos-delay="240">
+        <div class="product-card-img pc-jagung">🌽</div>
+        <div class="product-body">
+          <div class="product-name">Pinukuik Jagung</div>
+          <p class="product-desc">Paduan unik jagung manis dengan adonan pinukuik tradisional. Gurih manis yang bikin
+            ketagihan.</p>
+          <div class="product-footer">
+            <div class="product-price">Rp 4.500 <span>/ pcs</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Pinukuik%20Jagung!" target="_blank"
+              class="btn-order">🛒 Order</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Pinukuik Coklat -->
+      <div class="product-card" data-category="pinukuik" data-aos="fade-up" data-aos-delay="320">
         <div class="product-card-img pc-choc">🍫</div>
         <div class="product-body">
           <div class="product-name">Pinukuik Coklat</div>
-          <p class="product-desc">Paduan unik pinukuik tradisional dengan kelezatan coklat premium. Favorit anak muda
-            dan para pecinta coklat.</p>
+          <p class="product-desc">Favorit anak muda! Pinukuik tradisional berpadu dengan coklat premium yang kaya rasa
+            dan bikin nagih.</p>
           <div class="product-footer">
-            <div class="product-price">Rp 3.000 <span>/ pcs</span></div>
+            <div class="product-price">Rp 6.000 <span>/ pcs</span></div>
             <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Pinukuik%20Coklat!" target="_blank"
               class="btn-order">🛒 Order</a>
           </div>
         </div>
       </div>
-      <div class="product-card" data-aos="fade-up" data-aos-delay="200">
-        <div class="product-card-img pc-cheese">🧀</div>
+
+      <!-- LABEL: Topping -->
+      <div class="menu-section-label topping-label" style="margin-top: 1.5rem;">
+        <span>✨ Tambah Topping</span>
+      </div>
+
+      <!-- Topping 1: Coklat -->
+      <div class="product-card" data-category="topping" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-card-img pc-top-choc">
+          🍫
+          <div class="product-badge topping-badge">Topping</div>
+        </div>
         <div class="product-body">
-          <div class="product-name">Pinukuik Keju</div>
-          <p class="product-desc">Sensasi manis-gurih yang menggoda dari perpaduan pinukuik lembut dengan taburan keju
-            melimpah di atasnya.</p>
+          <div class="product-name">Topping Coklat</div>
+          <p class="product-desc">Saus coklat lumer yang manis menggoda. Cocok dipadukan dengan varian apa saja.</p>
           <div class="product-footer">
-            <div class="product-price">Rp 3.000 <span>/ pcs</span></div>
-            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Pinukuik%20Keju!" target="_blank"
-              class="btn-order">🛒 Order</a>
+            <div class="product-price">Rp 3.500 <span>/ topping</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tambah%20Topping%20Coklat!" target="_blank"
+              class="btn-order">🛒 Tambah</a>
           </div>
         </div>
       </div>
-    </div>
+
+      <!-- Topping 2: Keju -->
+      <div class="product-card" data-category="topping" data-aos="fade-up" data-aos-delay="80">
+        <div class="product-card-img pc-top-keju">
+          🧀
+          <div class="product-badge topping-badge">Topping</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Topping Keju</div>
+          <p class="product-desc">Taburan keju melimpah yang gurih asin. Manis-gurih yang sempurna untuk pencinta keju.
+          </p>
+          <div class="product-footer">
+            <div class="product-price">Rp 3.500 <span>/ topping</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tambah%20Topping%20Keju!" target="_blank"
+              class="btn-order">🛒 Tambah</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topping 3: Tiramisu -->
+      <div class="product-card" data-category="topping" data-aos="fade-up" data-aos-delay="160">
+        <div class="product-card-img pc-top-tiramisu">
+          ☕
+          <div class="product-badge topping-badge">Topping</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Topping Tiramisu</div>
+          <p class="product-desc">Perpaduan krim tiramisu yang creamy dengan sentuhan kopi lembut. Mewah dan elegan di
+            setiap suapan.</p>
+          <div class="product-footer">
+            <div class="product-price">Rp 3.500 <span>/ topping</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tambah%20Topping%20Tiramisu!"
+              target="_blank" class="btn-order">🛒 Tambah</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Topping 4: Durian -->
+      <div class="product-card" data-category="topping" data-aos="fade-up" data-aos-delay="240">
+        <div class="product-card-img pc-top-durian">
+          🫙
+          <div class="product-badge topping-badge">Premium</div>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Topping Durian</div>
+          <p class="product-desc">Khusus untuk pecinta durian sejati! Topping durian asli yang kaya rasa dengan aroma
+            khas yang menggoda.</p>
+          <div class="product-footer">
+            <div class="product-price">Rp 5.000 <span>/ topping</span></div>
+            <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tambah%20Topping%20Durian!" target="_blank"
+              class="btn-order">🛒 Tambah</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end products-grid -->
   </section>
 
   <!-- ── KEUNGGULAN ── -->
@@ -1447,7 +1618,7 @@
       <div class="keunggulan-card" data-aos="fade-up" data-aos-delay="240">
         <div class="keunggulan-icon">💰</div>
         <h3>Harga Terjangkau</h3>
-        <p>Mulai Rp 2.000 per buah. Kualitas premium dengan harga yang bersahabat untuk semua kalangan.</p>
+        <p>Mulai Rp 3.000 per buah. Kualitas premium dengan harga yang bersahabat untuk semua kalangan.</p>
       </div>
     </div>
   </section>
@@ -1475,8 +1646,8 @@
       </div>
       <div class="testi-card" data-aos="fade-up" data-aos-delay="100">
         <div class="testi-quote">"</div>
-        <p class="testi-text">Varian kejunya juara! Manis gurih pas banget. Harganya murah tapi kualitasnya nggak
-          murahan. Recommended banget buat oleh-oleh!</p>
+        <p class="testi-text">Topping Duriannya juara! Aroma dan rasanya beneran durian asli. Harganya tetap terjangkau,
+          recommended banget buat oleh-oleh!</p>
         <div class="testi-footer">
           <div class="testi-avatar">F</div>
           <div>
@@ -1489,7 +1660,7 @@
       <div class="testi-card" data-aos="fade-up" data-aos-delay="200">
         <div class="testi-quote">"</div>
         <p class="testi-text">Ordernya gampang banget lewat WA, langsung direspon. Pesanan datang masih hangat dan
-          fresh. Anak-anak suka semua variannya!</p>
+          fresh. Anak-anak suka semua variannya, terutama Pisang!</p>
         <div class="testi-footer">
           <div class="testi-avatar">S</div>
           <div>
@@ -1504,8 +1675,6 @@
 
   <!-- ── KONTAK ── -->
   <section id="kontak">
-
-    <!-- Header -->
     <div data-aos="fade-up">
       <span class="section-tag">📞 Hubungi Kami</span>
       <h2 class="section-title">Siap Pesan Sekarang?</h2>
@@ -1514,43 +1683,35 @@
       </p>
     </div>
 
-    <!-- Kontak Cards -->
     <div class="kontak-cards" data-aos="fade-up" data-aos-delay="100">
-
       <a href="https://wa.me/6281234567890" target="_blank" class="kontak-card">
         <div class="kontak-card-icon">💬</div>
         <div class="kontak-card-title">WhatsApp</div>
         <div class="kontak-card-sub">+62 812-3456-7890</div>
       </a>
-
       <a href="https://instagram.com/pinukuikabi" target="_blank" class="kontak-card">
         <div class="kontak-card-icon">📸</div>
         <div class="kontak-card-title">Instagram</div>
         <div class="kontak-card-sub">@pinukuikabi</div>
       </a>
-
       <div class="kontak-card">
         <div class="kontak-card-icon">📍</div>
         <div class="kontak-card-title">Lokasi</div>
         <div class="kontak-card-sub">Padang, Sumatera Barat</div>
       </div>
-
       <div class="kontak-card">
         <div class="kontak-card-icon">🕗</div>
         <div class="kontak-card-title">Jam Buka</div>
         <div class="kontak-card-sub">Setiap Hari 07.00–20.00</div>
       </div>
-
     </div>
 
-    <!-- Map -->
     <div class="map-wrapper" data-aos="fade-up" data-aos-delay="300">
       <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.3090049126436!2d100.36142387411788!3d-0.9155015990756319!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2fd4b90a5eb6111d%3A0xd98bd0c43309da8d!2sPinukuik%20Abi%20Cabang%20Gunung%20Pangilun!5e0!3m2!1sid!2sid!4v1775485681983!5m2!1sid!2sid"
         width="100%" height="400" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy">
       </iframe>
     </div>
-
   </section>
 
   <!-- ── FOOTER ── -->
@@ -1570,8 +1731,11 @@
         <h4>Menu</h4>
         <ul>
           <li><a href="#produk">Pinukuik Original</a></li>
+          <li><a href="#produk">Pinukuik Pandan</a></li>
+          <li><a href="#produk">Pinukuik Pisang</a></li>
+          <li><a href="#produk">Pinukuik Jagung</a></li>
           <li><a href="#produk">Pinukuik Coklat</a></li>
-          <li><a href="#produk">Pinukuik Keju</a></li>
+          <li><a href="#produk">+ Tambah Topping</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1601,20 +1765,49 @@
       document.getElementById('navbar').classList.toggle('open');
     }
 
-    // Close menu on link click
     document.querySelectorAll('.nav-links a').forEach(link => {
       link.addEventListener('click', () => {
         document.getElementById('navbar').classList.remove('open');
       });
     });
 
-    // Navbar scroll style
     window.addEventListener('scroll', () => {
       const nav = document.getElementById('navbar');
       nav.style.boxShadow = window.scrollY > 30
         ? '0 4px 30px rgba(92,58,30,0.14)'
         : '0 2px 20px rgba(92,58,30,0.08)';
     });
+
+    // Menu tab filter
+    function filterMenu(category, btn) {
+      // Update active tab
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.product-card');
+      const pinukuikLabel = document.querySelector('.pinukuik-label');
+      const toppingLabel = document.querySelector('.topping-label');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Show/hide section labels
+      if (category === 'topping') {
+        pinukuikLabel.style.display = 'none';
+        toppingLabel.style.display = '';
+      } else if (category === 'pinukuik') {
+        pinukuikLabel.style.display = '';
+        toppingLabel.style.display = 'none';
+      } else {
+        pinukuikLabel.style.display = '';
+        toppingLabel.style.display = '';
+      }
+    }
   </script>
 </body>
 
